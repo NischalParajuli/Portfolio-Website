@@ -5,10 +5,12 @@ import Hero from './components/Hero'
 import Contact from './components/Contact'
 import { About, Certifications, Education, Experience, Projects, Skills } from './components/Sections'
 import type { Portfolio } from './types'
+import { useSmoothScroll } from './useSmoothScroll'
 
 export default function App() {
   const [data, setData] = useState<Portfolio | null>(null)
   const [error, setError] = useState('')
+  useSmoothScroll()
 
   const load = useCallback(() => {
     setError('')

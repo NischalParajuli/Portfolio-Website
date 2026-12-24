@@ -1,5 +1,5 @@
 import type { Profile } from '../types'
-import PixelSprite from './PixelSprite'
+import PixelScene from './PixelScene'
 
 export default function Hero({ profile }: { profile: Profile | null }) {
   if (!profile)
@@ -41,7 +41,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
       {profile.avatar_url ? (
         <img className="avatar" src={profile.avatar_url} alt={profile.full_name} />
       ) : (
-        <PixelSprite />
+        <PixelScene />
       )}
     </section>
   )

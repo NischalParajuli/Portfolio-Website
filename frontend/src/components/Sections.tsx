@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type * as T from '../types'
+import SkillLogo from './SkillLogo'
 
 // Dates are plain YYYY-MM-DD, so format in UTC to avoid shifting a month.
 const month = (value: string) =>
@@ -11,6 +12,8 @@ const range = (start: string, end: string | null) => `${month(start)} – ${end 
 const years = (start: string, end: string | null) => {
   const from = start.slice(0, 4)
   const to = end ? end.slice(0, 4) : 'Present'
+  // Still studying: the end year is the expected graduation.
+  if (end && Number(to) > new Date().getFullYear()) return `Present – ${to}`
   return from === to ? from : `${from} – ${to}`
 }
 
@@ -41,7 +44,7 @@ export const Experience = ({ items }: { items: T.Experience[] }) => (
 )
 
 export const Projects = ({ items }: { items: T.Project[] }) => (
-  <div className="grid">
+  <div className="grid projects">
     {items.map((project) => (
       <article className="card" key={project.id}>
         {project.image_url && <img src={project.image_url} alt="" loading="lazy" />}
@@ -66,22 +69,29 @@ export const Projects = ({ items }: { items: T.Project[] }) => (
 )
 
 export const Skills = ({ items }: { items: T.Skill[] }) => (
-  <dl className="skills">
+  <div className="skills">
     {Object.entries(Object.groupBy(items, (skill) => skill.category)).map(([category, skills]) => (
-      <div key={category}>
-        <dt>{category}</dt>
-        <dd><Tags items={(skills ?? []).map((skill) => skill.name)} /></dd>
+      <div className="card" key={category}>
+        <h3>{category}</h3>
+        <ul className="tags">
+          {(skills ?? []).map((skill) => (
+            <li key={skill.id}>
+              <SkillLogo name={skill.name} />
+              {skill.name}
+            </li>
+          ))}
+        </ul>
       </div>
     ))}
-  </dl>
+  </div>
 )
 
 export const Education = ({ items }: { items: T.Education[] }) => (
   <ol className="timeline">
     {items.map((entry) => (
       <li key={entry.id}>
-        <p className="muted">{years(entry.start_date, entry.end_date)}</p>
         <h3>{entry.degree}{entry.field_of_study && `, ${entry.field_of_study}`}</h3>
+        <p className="muted">{years(entry.start_date, entry.end_date)}</p>
         <p className="accent">{entry.institution}</p>
         {entry.grade && <p className="muted">Grade: {entry.grade}</p>}
         {entry.description && <p>{entry.description}</p>}
@@ -106,10 +116,10 @@ export const Certifications = ({ items }: { items: T.Certification[] }) => (
 )
 
 export const About = ({ summary, highlights }: { summary: string; highlights: string[] }) => (
-  <>
+  <div className="about">
     {summary && <p>{summary}</p>}
     <ul className="highlights">
       {highlights.map((line) => <li key={line}>{line}</li>)}
     </ul>
-  </>
+  </div>
 )

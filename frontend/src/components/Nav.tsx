@@ -30,7 +30,7 @@ export default function Nav({ name, links }: Props) {
   return (
     <header className="nav">
       <div className="container nav-inner">
-        <a href="#home" className="brand">{name?.split(' ')[0] || 'Portfolio'}<span>.</span></a>
+        <a href="#home" className="brand">{name || 'Portfolio'}<span>.</span></a>
         <nav className={open ? 'nav-links open' : 'nav-links'}>
           {links.map(({ id, title }) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{title}</a>
