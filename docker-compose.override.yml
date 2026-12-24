@@ -1,0 +1,16 @@
+# Development settings, loaded automatically by `docker compose up`.
+# On a server use: docker compose -f docker-compose.yml up -d --build
+services:
+  api:
+    build:
+      target: dev
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    environment:
+      # OneDrive/Windows bind mounts don't emit file events, so poll for reload.
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - .:/code
+
+  db:
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
