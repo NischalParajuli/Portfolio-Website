@@ -8,3 +8,4 @@ dist/
 
 # Personal details (phone, email). Keep out of the public repository.
 data/resume.json
+backup/
