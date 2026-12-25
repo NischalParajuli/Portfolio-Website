@@ -109,6 +109,11 @@ class ContactIn(Input):
     message: text(5000, min_length=10)
 
 
+class ContactSubmit(ContactIn):
+    # Honeypot: the form hides this field, so only bots fill it in.
+    website: str = ""
+
+
 def output_model(schema: type[BaseModel], name: str) -> type[BaseModel]:
     """Response model: same fields as the input schema plus id, without input validation."""
     plain: dict = {}

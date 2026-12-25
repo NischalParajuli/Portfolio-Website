@@ -19,6 +19,7 @@ export default function Contact({ profile }: { profile: Profile | null }) {
         email: field('email'),
         subject: field('subject').trim() || null,
         message: field('message'),
+        website: field('website'),
       })
       form.reset()
       setStatus({ state: 'sent', text: 'Thanks, your message was sent.' })
@@ -47,6 +48,8 @@ export default function Contact({ profile }: { profile: Profile | null }) {
           <label>Email<input name="email" type="email" required autoComplete="email" /></label>
           <label>Subject (optional)<input name="subject" maxLength={200} /></label>
           <label>Message<textarea name="message" rows={5} required minLength={10} maxLength={5000} /></label>
+          {/* Honeypot: hidden from people, filled in by spam bots. */}
+          <input name="website" hidden tabIndex={-1} autoComplete="off" />
           <button className="button" disabled={status.state === 'sending'}>
             {status.state === 'sending' ? 'Sending…' : 'Send message'}
           </button>

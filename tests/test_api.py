@@ -52,3 +52,21 @@ def test_contact_form(client, admin):
     assert inbox[0]["is_read"] is False
     read = client.patch(f"/api/v1/contact/{inbox[0]['id']}/read", headers=admin)
     assert read.json()["is_read"] is True
+
+
+def test_contact_honeypot_is_not_stored(client, admin):
+    message = {"name": "Bot", "email": "bot@example.com", "message": "Buy cheap things now"}
+    response = client.post("/api/v1/contact", json={**message, "website": "http://spam.example"})
+    assert response.status_code == 201
+    assert client.get("/api/v1/contact", headers=admin).json() == []
+
+
+def test_contact_rate_limits(client):
+    def send(email):
+        body = {"name": "Visitor", "email": email, "message": "Hello, nice site!"}
+        return client.post("/api/v1/contact", json=body).status_code
+
+    assert [send("a@example.com") for _ in range(3)] == [201, 201, 201]
+    assert send("A@example.com") == 429
+    assert [send(f"v{n}@example.com") for n in range(17)] == [201] * 17
+    assert send("new@example.com") == 429

@@ -62,11 +62,26 @@ Before going live:
 - Use new values for `POSTGRES_PASSWORD` and `ADMIN_API_KEY`.
 - Set `CORS_ORIGINS` to the real frontend domain.
 - Put HTTPS in front of the API (reverse proxy or your host's TLS).
-- Add rate limiting to `POST /api/v1/contact`; it has none.
+- `POST /api/v1/contact` accepts 3 messages an hour per email address and 20 in total.
 - Back up the `pgdata` volume, or use a managed database.
 
 On a platform that runs the `Dockerfile` directly, set `DATABASE_URL`,
 `ADMIN_API_KEY` and `CORS_ORIGINS`. Migrations run on startup.
+
+### Vercel
+
+Create two projects from this repository.
+
+| Project | Root Directory | Environment variables |
+|---|---|---|
+| API | repository root | `DATABASE_URL` (Neon pooled string), `ADMIN_API_KEY`, `CORS_ORIGINS` |
+| Website | `frontend` | `VITE_API_URL` (the API project's address) |
+
+`CORS_ORIGINS` is a comma-separated list that includes the website's address, for example
+`http://localhost:5173,https://your-site.vercel.app`. Redeploy after changing a variable.
+
+Vercel does not run migrations. After changing the models, run `alembic upgrade head`
+with `DATABASE_URL` set to the Neon database.
 
 ## Frontend (React + Vite)
 

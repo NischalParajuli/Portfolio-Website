@@ -79,4 +79,5 @@ export interface ContactMessage {
   email: string
   subject: string | null
   message: string
+  website: string
 }

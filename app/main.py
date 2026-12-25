@@ -10,6 +10,14 @@ from app.routers import contact, portfolio, sections
 
 app = FastAPI(title="Portfolio API", version="0.1.0")
 
+
+@app.get("/")
+def root():
+    return {
+        "message": "API is running successfully",
+        "docs": "/docs"
+    }
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origin_list,
